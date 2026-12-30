@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mohanad | Software developer</title>
+<meta name="claude:search" content="A software developer portfolio for Mohanad. Visitors filter projects, open details and tap questions to read short answers. Bold indigo design with yellow buttons.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:light;--bg:#eef0ff;--ink:#17134a;--card:#fff;--hero:#3a2bd6;--on:#fff;--pop:#ffd43b;--dot:#9d94f5;--bad:#ff5d73;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#100d2e;--ink:#ecebff;--card:#1d1950;--hero:#2c1fa8}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#100d2e;--ink:#ecebff;--card:#1d1950;--hero:#2c1fa8}
+*,*:before,*:after{box-sizing:inherit;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 'Bricolage Grotesque',system-ui,sans-serif}
+.wrap{max-width:62rem;margin:auto;padding:0 1.25rem}
+header{background:var(--hero);color:var(--on);padding:4rem 0}
+h1{font-size:clamp(3.2rem,13vw,8rem);line-height:.95;font-weight:800}
+header p{max-width:36ch;font-size:1.25rem;margin:1rem 0 1.5rem}
+h2{font-size:2rem;margin:3rem 0 1rem}
+.btn{display:inline-block;font:inherit;font-weight:800;border:2px solid currentColor;background:none;color:inherit;border-radius:99px;padding:.55rem 1.2rem;margin:0 .4rem .6rem 0;cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-3px)}
+.btn.main,.btn[aria-pressed=true]{background:var(--pop);border-color:var(--pop);color:#17134a}
+#ask h2{margin:2rem 0 1rem;font-size:1.5rem}
+header #msg{background:var(--card);color:var(--ink);border-radius:1.2rem 1.2rem 1.2rem .2rem;padding:1rem 1.3rem;margin:.5rem 0 0;font-size:1.1rem;max-width:32rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem;align-items:start}
+details{background:var(--card);border-radius:1.2rem;padding:1.4rem;border-bottom:6px solid var(--hero)}
+summary{font-weight:800;font-size:1.3rem;cursor:pointer}
+details p{margin-top:.8rem}
+[hidden]{display:none!important}
+.chips span{display:inline-block;background:var(--card);border-radius:.5rem;padding:.4rem .8rem;margin:0 .4rem .5rem 0}
+footer{padding:3rem 0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Hi, I’m Mohanad Al-Falah.</h1>
+<p>I build full-stack and AI applications. Computer science master’s student at the University of Stavanger.</p>
+<a class="btn main" href="#work">See my projects</a>
+<a class="btn" href="https://github.com/moalfalah19" target="_blank" rel="noopener">Open my GitHub</a>
+<a class="btn" href="https://www.linkedin.com/in/mohanad-al-falah-4367a122a" target="_blank" rel="noopener">LinkedIn</a>
+<button class="btn" id="theme">Switch theme</button>
+<div id="ask">
+<h2>Ask me something</h2>
+<button class="btn main" data-a="I’m a developer who likes turning ideas into things people can actually use. I started with computer engineering at OsloMet, and I’m now doing a master’s in computer science in Stavanger, with a focus in my thesis on AI and financial transactions. I’m curious, I learn fast and I enjoy a hard problem.">About me</button>
+<button class="btn" data-a="Applications from front to back: interfaces in React and TypeScript, services in .NET, C# and Python, and AI features such as RAG chatbots. I like seeing an idea go all the way from a sketch to something running.">What do you build?</button>
+<button class="btn" data-a="At Laerdal Medical I was the only student on the development team. That meant learning quickly, asking good questions and delivering alongside experienced developers. I bring that same drive to every new team.">Why you?</button>
+<button class="btn" data-a="Together with Visma, I’m exploring how different AI models can judge financial transactions: which ones look unusual, and how risky are they? It is a chance to test AI on a problem that matters to real businesses.">What is your thesis?</button>
+<button class="btn" data-a="I completed a bachelor’s in computer engineering at OsloMet, where I also helped other students as an assistant in web programming. Now I’m taking a master’s in computer science at the University of Stavanger.">What did you study?</button>
+<button class="btn" data-a="Norwegian, Arabic and English. I can discuss a technical problem, explain it simply and work comfortably with people from different backgrounds.">Which languages do you speak?</button>
+<button class="btn" data-a="Yes, and I enjoy it. I work with Azure, Docker, Kubernetes and GitHub Actions, and I used Kubernetes and CI/CD in my AirMetR e-commerce project. I want my code to run reliably, not only on my own laptop.">Do you know cloud?</button>
+<button class="btn" data-a="In 2027. I’m already looking ahead to where I can contribute, keep learning and build things that make a difference.">When do you graduate?</button>
+<p id="msg" role="status">Pick a question.</p>
+</div>
+</div></header>
+
+<main class="wrap">
+<h2 id="work">Projects</h2>
+<div id="filters">
+<button class="btn" data-f="all" aria-pressed="true">All</button>
+<button class="btn" data-f="ai" aria-pressed="false">AI</button>
+<button class="btn" data-f="web" aria-pressed="false">Web and cloud</button>
+</div>
+<div class="cards">
+<details data-t="ai"><summary>Fake news detection</summary><p>Can AI tell when a TikTok video is misleading? Using the FakeTT dataset, I built an error-aware prompting loop that learns from earlier mistakes, plus the metrics to measure it. Accuracy and recall improved clearly. Built with Python and Ollama.</p><p><a class="btn" href="https://github.com/moalfalah19/Multimodal-Fake-News-Detection-on-FakeTT" target="_blank" rel="noopener">View the code</a></p></details>
+<details data-t="ai"><summary>ChatMet</summary><p>A RAG chatbot, built as my bachelor’s thesis with Visma.</p></details>
+<details data-t="web"><summary>AirMetR</summary><p>An e-commerce platform with Kubernetes and a CI/CD pipeline.</p></details>
+<details data-t="ai"><summary>Master’s thesis</summary><p>Upcoming with Visma: using AI models to evaluate financial transactions, find anomalies and assess risk.</p></details>
+</div>
+
+<h2>Experience</h2>
+<p><b>Laerdal Medical:</b> full-stack developer intern, the only student on the development team.</p>
+<p><b>OsloMet:</b> student assistant in web programming. Bachelor’s in computer engineering.</p>
+
+<h2>Skills</h2>
+<div class="chips"><span>C#</span><span>.NET</span><span>TypeScript</span><span>React</span><span>Python</span><span>Go</span><span>Java</span><span>Azure</span><span>Docker</span><span>Kubernetes</span><span>GitHub Actions</span><span>RAG</span></div>
+<footer>I speak Norwegian, Arabic and English.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$('ask').onclick=e=>{const a=e.target.dataset.a;if(a)$('msg').textContent=a};
+$('theme').onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dark?'light':'dark'};
+$('filters').onclick=e=>{const f=e.target.dataset.f;if(!f)return;document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));document.querySelectorAll('details').forEach(c=>c.hidden=f!=='all'&&c.dataset.t!==f)};
+</script>
+</body>
+</html>
